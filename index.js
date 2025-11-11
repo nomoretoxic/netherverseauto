@@ -1,12 +1,22 @@
-// index.js
+// ==== LOAD ENVIRONMENT VARIABLES ====
 require('dotenv').config();
-const { Client, GatewayIntentBits, SlashCommandBuilder, Collection, REST, Routes, PermissionFlagsBits } = require('discord.js');
+const { 
+  Client, 
+  GatewayIntentBits, 
+  SlashCommandBuilder, 
+  Collection, 
+  REST, 
+  Routes, 
+  PermissionFlagsBits 
+} = require('discord.js');
 const fs = require('fs');
+const http = require('http');
 
 // ==== CONFIGURATION ====
 const TOKEN = process.env.TOKEN || "YOUR_BOT_TOKEN_HERE";
 const CLIENT_ID = process.env.CLIENT_ID || "YOUR_CLIENT_ID_HERE";
 const GUILD_ID = process.env.GUILD_ID || "YOUR_GUILD_ID_HERE";
+const PORT = process.env.PORT || 3000;
 
 // ==== CREATE CLIENT ====
 const client = new Client({
@@ -85,14 +95,12 @@ client.on('guildMemberAdd', member => {
 client.once('ready', () => {
   console.log(`🤖 Logged in as ${client.user.tag}`);
 });
-// ==== KEEP ALIVE SERVER FOR RENDER ====
-const http = require('http');
-const PORT = process.env.PORT || 3000;
 
+// ==== KEEP ALIVE SERVER FOR RENDER ====
 http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'text/plain' });
-  res.end('Bot is alive!');
+  res.end('Bot is alive and running!');
 }).listen(PORT, () => console.log(`🌐 Server listening on port ${PORT}`));
 
-
+// ==== LOGIN ====
 client.login(TOKEN);
