@@ -85,5 +85,14 @@ client.on('guildMemberAdd', member => {
 client.once('ready', () => {
   console.log(`🤖 Logged in as ${client.user.tag}`);
 });
+// ==== KEEP ALIVE SERVER FOR RENDER ====
+const http = require('http');
+const PORT = process.env.PORT || 3000;
+
+http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Bot is alive!');
+}).listen(PORT, () => console.log(`🌐 Server listening on port ${PORT}`));
+
 
 client.login(TOKEN);
